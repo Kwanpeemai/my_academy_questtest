@@ -2,6 +2,14 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 require "simplecov"
+SimpleCov.start "rails" do
+  add_filter "/bin/"
+  add_filter "/db/"
+  add_filter "/config/"
+  add_filter "/vendor/"
+  add_filter "app/mailers/"
+  add_filter "app/jobs/"
+end
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers
@@ -11,8 +19,5 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
-    SimpleCov.start "rails" do
-      coverage_dir "coverage"
-    end
   end
 end
